@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Modern Form View -->
+    <record id="view_repair_ticket_form_modern" model="ir.ui.view">
+        <field name="name">repair.ticket.form.modern</field>
+        <field name="model">repair.ticket</field>
+        <field name="arch" type="xml">
+            <form string="Repair Ticket" class="o_form_sheet_bg o_form_modern">
+                
+                <header>
+                <button string="Save" type="object" name="write" class="btn btn-primary"/>
+                <button string="Discard" type="object" name="unlink" class="btn btn-secondary"/>
+            </header>
+
+
+                <sheet>
+                    <group class="oe_button_box" colspan="2" style="margin-top:20px; display:flex;">
+                        <button name="action_send_email" type="object" string="Send Email"
+                                class="btn btn-primary oe_button_margin" 
+                                style="flex:1;"/>
+                        <button name="action_send_sms" type="object" string="Send SMS"
+                                class="btn btn-secondary oe_button_margin" 
+                                style="flex:1;"/>
+                             
+                       <button name="%(action_report_repair_ticket)d" type="action" string="Print Ticket" class="btn btn-primary"/>
+
+
+                    </group>
+
+
+                    <group string="Basic Information" class="oe_card oe_border_shadow oe_rounded">
+                        <group>
+                            <field name="name" placeholder="Enter ticket title" class="o_field_input_large"/>
+                            <field name="customer_id"/>
+                            <field name="customer_email"/>
+                        </group>
+                        <group>
+                            <field name="scheduled_date"/>
+                            <field name="technician_id"/>
+                        </group>
+                    </group>
+
+                    <group string="Problem Details" class="oe_card oe_border_shadow oe_rounded">
+                        <field name="description" placeholder="Describe the problem..." class="o_field_text_large"/>
+                    </group>
+
+                    <group string="Notification Status" class="oe_card oe_border_shadow oe_rounded">
+                        <field name="email_sent" widget="boolean_button"
+                               options="{'terminology': {'on':'Sent','off':'Pending'}}"/>
+                        <field name="sms_sent" widget="boolean_button"
+                               options="{'terminology': {'on':'Sent','off':'Pending'}}"/>
+                    </group>
+
+                    
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_repair_ticket_tree" model="ir.ui.view">
+        <field name="name">repair.ticket.tree</field>
+        <field name="model">repair.ticket</field>
+        <field name="arch" type="xml">
+            <tree string="Repair Tickets">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="scheduled_date"/>
+                <field name="technician_id"/>
+                <field name="email_sent"/>
+                <field name="sms_sent"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_repair_ticket" model="ir.actions.act_window">
+        <field name="name">Repair Tickets</field>
+        <field name="res_model">repair.ticket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help">Manage repair service tickets</field>
+    </record>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_repair_root"
+              name="Repair Service"
+              sequence="10"/>
+
+    <!-- Sub Menu -->
+    <menuitem id="menu_repair_ticket"
+              name="Repair Tickets"
+              parent="menu_repair_root"
+              action="action_repair_ticket"
+              sequence="1"/>
+
+</odoo>

@@ -1,0 +1,73 @@
+/* -----------------------------
+   Modern Card Style
+----------------------------- */
+.o_card_custom {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.o_card_custom:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* -----------------------------
+   Header Buttons
+----------------------------- */
+.o_form_sheet_bg header button.btn {
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+.o_button_margin {
+    margin-right: 10px !important;
+}
+
+/* -----------------------------
+   Badges for Status
+----------------------------- */
+.o_badge_custom {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: white;
+    text-align: center;
+}
+
+.o_badge_custom .o_field_widget {
+    font-weight: bold;
+}
+
+/* -----------------------------
+   Form Layout
+----------------------------- */
+.o_horizontal_box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Field labels and input spacing */
+.o_form_sheet_bg .o_form_label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.o_form_sheet_bg .o_field_widget {
+    font-size: 14px;
+}
+
+/* Optional: add subtle background for the whole form */
+.o_form_website_style {
+    background-color: #f8f9fb;
+    padding: 20px;
+}

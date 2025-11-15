@@ -1,0 +1,31 @@
+<odoo>
+    <template id="repair_ticket_assets" inherit_id="web.assets_backend" name="Repair Ticket Modern CSS">
+        <xpath expr="." position="inside">
+            <style>
+                .oe_card {
+                    background: #ffffff;
+                    padding: 15px;
+                    margin-bottom: 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+                }
+                .o_field_input_large {
+                    font-size: 14px;
+                    padding: 8px;
+                    width: 100%;
+                }
+                .o_field_text_large {
+                    min-height: 100px;
+                    font-size: 14px;
+                    padding: 8px;
+                }
+                .oe_button_box .btn {
+                    min-width: 120px;
+                    margin-right: 10px;
+                    border-radius: 8px;
+                    font-weight: 600;
+                }
+            </style>
+        </xpath>
+    </template>
+</odoo>

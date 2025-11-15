@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Action to open Repair Tickets -->
+    <record id="action_repair_ticket" model="ir.actions.act_window">
+        <field name="name">Repair Tickets</field>
+        <field name="res_model">repair.ticket</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help">Manage all repair service tickets</field>
+    </record>
+
+</odoo>

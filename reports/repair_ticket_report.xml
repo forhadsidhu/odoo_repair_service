@@ -1,0 +1,25 @@
+<odoo>
+    <record id="action_report_repair_ticket" model="ir.actions.report">
+        <field name="name">Repair Ticket</field>
+        <field name="model">repair.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">repair_service.report_repair_ticket</field>
+        <field name="report_file">repair_service.report_repair_ticket</field>
+        <field name="print_report_name">'RepairTicket-' + object.name</field>
+    </record>
+
+    <template id="report_repair_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <h2>Repair Ticket: <t t-esc="o.name"/></h2>
+                    <p><b>Customer:</b> <t t-esc="o.customer_id.name"/></p>
+                    <p><b>Email:</b> <t t-esc="o.customer_email"/></p>
+                    <p><b>Scheduled Date:</b> <t t-esc="o.scheduled_date"/></p>
+                    <p><b>Technician:</b> <t t-esc="o.technician_id.name"/></p>
+                    <p><b>Description:</b> <t t-esc="o.description"/></p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

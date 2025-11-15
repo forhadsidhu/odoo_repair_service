@@ -1,0 +1,48 @@
+<odoo>
+    <record id="view_repair_ticket_tree" model="ir.ui.view">
+        <field name="name">repair.ticket.tree</field>
+        <field name="model">repair.ticket</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="scheduled_date"/>
+                <field name="technician_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_repair_ticket_form" model="ir.ui.view">
+        <field name="name">repair.ticket.form</field>
+        <field name="model">repair.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="customer_id"/>
+                        <field name="description"/>
+                        <field name="scheduled_date"/>
+                        <field name="technician_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <menuitem id="menu_repair_root" name="Repair Service"/>
+
+    <menuitem id="menu_repair_ticket" 
+              name="Tickets" 
+              parent="menu_repair_root"/>
+
+    <record id="action_repair_ticket" model="ir.actions.act_window">
+        <field name="name">Repair Tickets</field>
+        <field name="res_model">repair.ticket</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_repair_ticket_action" 
+              parent="menu_repair_ticket"
+              action="action_repair_ticket"/>
+</odoo>

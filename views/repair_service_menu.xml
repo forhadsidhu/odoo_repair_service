@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_repair_root"
+              name="Repair Service"
+              sequence="10"/>
+
+    <!-- Sub Menu: Tickets -->
+    <menuitem id="menu_repair_ticket"
+              name="Repair Tickets"
+              parent="menu_repair_root"
+              action="action_repair_ticket"
+              sequence="1"/>
+</odoo>
